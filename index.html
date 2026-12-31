@@ -179,7 +179,7 @@
       <div class="bg-sky-50/80 rounded-2xl p-4 mb-4 border border-sky-200">
         <h3 class="text-sm font-bold text-sky-900 mb-2">🎙️ 영어 발음 설정</h3>
         <p class="text-[11px] text-sky-800 mb-2.5">
-          기본 20개 주제·40주차(416개 단어·문장·대화)는 <strong>내장 원어민 MP3</strong>로 자동 재생됩니다. 아래 설정은 부모님이 새로 추가한 단어와 Gemini API 키가 등록되면 AI 자유 회화도 Gemini 원어민 신경망 음성으로 자동 재생됩니다.
+          기본 20개 주제·40주차(436개 단어·문장·대화)는 <strong>내장 원어민 MP3</strong>로 자동 재생됩니다. 아래 설정은 부모님이 새로 추가한 단어와 Gemini API 키가 등록되면 AI 자유 회화도 Gemini 원어민 신경망 음성으로 자동 재생됩니다.
         </p>
         <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 mb-2.5 cursor-pointer">
           <input id="chk-human-audio" type="checkbox" class="w-4 h-4 rounded accent-sky-600" />
@@ -1699,7 +1699,7 @@
                   <span class="text-2xl">🤖</span>
                   <div>
                     <div class="text-sm font-extrabold text-slate-800">AI 원어민 선생님 (${getUnitInfo(unitNum).title})</div>
-                    <div class="text-[11px] text-emerald-600 font-bold">Gemini 2.5 Flash 실시간 연동됨</div>
+                    <div class="text-[11px] text-emerald-600 font-bold">Gemini 3.5 Flash-Lite 실시간 연동됨</div>
                   </div>
                 </div>
                 <button type="button" id="btn-ai-reset" class="px-3 py-1 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">새 대화</button>
@@ -1797,7 +1797,7 @@
             const sysPrompt = `You are a warm, encouraging native English tutor talking with a ${gradeDesc} about "${getUnitInfo(unitNum).eng}". Reply ONLY in valid JSON with keys: "reply_en" (1-2 very short, friendly English sentences ending with an easy follow-up question), "reply_ko" (natural Korean translation of reply_en), and "tip_ko" (optional short Korean praise or gentle 1-line English expression tip if the child made a mistake, or empty string).`;
             const historyText = session.aiMessages.slice(-6).map(m => `${m.role === 'user' ? 'Child' : 'Tutor'}: ${m.text}`).join('\n');
 
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`, {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
